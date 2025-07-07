@@ -1,0 +1,43 @@
+{
+  "annotations": {
+    "changelogDate": "20250707091156"
+  },
+  "applications": ["serviceVehicule"],
+  "clientRootFolder": "serviceVehicule",
+  "databaseType": "sql",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "nbEssieux",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "longueur",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "hauteur",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "type",
+      "fieldType": "TypeCamion",
+      "fieldValues": "PLATEAU,REMORQUE,BENNE,TRACTEUR_ROUTIER,CITERNE,FRIGROFIQUE"
+    }
+  ],
+  "microserviceName": "serviceVehicule",
+  "name": "Camion",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "vehicule",
+      "otherEntityRelationshipName": "camion",
+      "relationshipName": "vehicule",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

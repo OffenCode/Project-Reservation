@@ -1,0 +1,30 @@
+{
+  "generator-jhipster": {
+    "applicationIndex": 1,
+    "applicationType": "microservice",
+    "authenticationType": "oauth2",
+    "baseName": "serviceVehicule",
+    "buildTool": "maven",
+    "cacheProvider": "hazelcast",
+    "clientFramework": "angular",
+    "clientTheme": "united",
+    "devDatabaseType": "postgresql",
+    "devServerPort": 4201,
+    "entities": ["Vehicule", "Camion", "Coordonnees"],
+    "gatewayServerPort": "8081",
+    "jhiPrefix": "sc",
+    "jhipsterVersion": "8.11.0",
+    "jwtSecretKey": "MjAyNThlMjExYTE0MzFjNjQ3NjEwMTI0MDc0NmVjMjI0NDhmNWI3MTA2MjAzNTMxMWU2MmFhMmU5NTAzZjIzZDJjNGEwMzc5OWE1MThmNzBjNmM5YjIxOTY3ZjhiYjRkYzk4YzIyNDNlZGExNmQ2OGEwNGI4ZWNlZDVlYWU0Zjk=",
+    "languages": ["en"],
+    "lastLiquibaseTimestamp": 1751879576000,
+    "messageBroker": "kafka",
+    "monorepository": true,
+    "nativeLanguage": "en",
+    "packageName": "sn.clombe.vehicule",
+    "prodDatabaseType": "postgresql",
+    "serverPort": "8083",
+    "serviceDiscoveryType": "consul",
+    "skipCommitHook": true,
+    "skipUserManagement": true
+  }
+}

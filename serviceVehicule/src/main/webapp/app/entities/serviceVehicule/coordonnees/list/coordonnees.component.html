@@ -1,0 +1,127 @@
+<div>
+  <h2 id="page-heading" data-cy="CoordonneesHeading">
+    <span scTranslate="serviceVehiculeApp.serviceVehiculeCoordonnees.home.title">Coordonnees</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span scTranslate="serviceVehiculeApp.serviceVehiculeCoordonnees.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-coordonnees"
+        [routerLink]="['/servicevehicule/coordonnees/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span scTranslate="serviceVehiculeApp.serviceVehiculeCoordonnees.home.createLabel">Create a new Coordonnees</span>
+      </button>
+    </div>
+  </h2>
+
+  <sc-alert-error />
+
+  <sc-alert />
+
+  @if (coordonnees().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span scTranslate="serviceVehiculeApp.serviceVehiculeCoordonnees.home.notFound">No Coordonnees found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr scSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" scSortBy="id">
+              <div class="d-flex">
+                <span scTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" scSortBy="latitude">
+              <div class="d-flex">
+                <span scTranslate="serviceVehiculeApp.serviceVehiculeCoordonnees.latitude">Latitude</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" scSortBy="longitude">
+              <div class="d-flex">
+                <span scTranslate="serviceVehiculeApp.serviceVehiculeCoordonnees.longitude">Longitude</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" scSortBy="timestamp">
+              <div class="d-flex">
+                <span scTranslate="serviceVehiculeApp.serviceVehiculeCoordonnees.timestamp">Timestamp</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (coordonnees of coordonnees(); track trackId(coordonnees)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/servicevehicule/coordonnees', coordonnees.id, 'view']">{{ coordonnees.id }}</a>
+              </td>
+              <td>{{ coordonnees.latitude }}</td>
+              <td>{{ coordonnees.longitude }}</td>
+              <td>{{ coordonnees.timestamp | formatMediumDatetime }}</td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a
+                    [routerLink]="['/servicevehicule/coordonnees', coordonnees.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" scTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/servicevehicule/coordonnees', coordonnees.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" scTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(coordonnees)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" scTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (coordonnees().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <sc-item-count [params]="{ page, totalItems, itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        ></ngb-pagination>
+      </div>
+    </div>
+  }
+</div>

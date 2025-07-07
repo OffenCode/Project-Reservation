@@ -1,0 +1,76 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (vehicule(); as vehiculeRef) {
+      <div>
+        <h2 data-cy="vehiculeDetailsHeading">
+          <span scTranslate="serviceVehiculeApp.serviceVehiculeVehicule.detail.title">Vehicule</span>
+        </h2>
+
+        <hr />
+
+        <sc-alert-error />
+
+        <sc-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span scTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ vehiculeRef.id }}</span>
+          </dd>
+          <dt><span scTranslate="serviceVehiculeApp.serviceVehiculeVehicule.matricule">Matricule</span></dt>
+          <dd>
+            <span>{{ vehiculeRef.matricule }}</span>
+          </dd>
+          <dt><span scTranslate="serviceVehiculeApp.serviceVehiculeVehicule.marque">Marque</span></dt>
+          <dd>
+            <span>{{ vehiculeRef.marque }}</span>
+          </dd>
+          <dt><span scTranslate="serviceVehiculeApp.serviceVehiculeVehicule.annee">Annee</span></dt>
+          <dd>
+            <span>{{ vehiculeRef.annee }}</span>
+          </dd>
+          <dt><span scTranslate="serviceVehiculeApp.serviceVehiculeVehicule.proprietaireId">Proprietaire Id</span></dt>
+          <dd>
+            <span>{{ vehiculeRef.proprietaireId }}</span>
+          </dd>
+          <dt><span scTranslate="serviceVehiculeApp.serviceVehiculeVehicule.status">Status</span></dt>
+          <dd>
+            <span [scTranslate]="'serviceVehiculeApp.Status.' + (vehiculeRef.status ?? 'null')">{{
+              { null: '', NON_CHARGE: 'NON_CHARGE', CHARGE: 'CHARGE', AFFECTE: 'AFFECTE', NON_AFFECTE: 'NON_AFFECTE' }[
+                vehiculeRef.status ?? 'null'
+              ]
+            }}</span>
+          </dd>
+          <dt><span scTranslate="serviceVehiculeApp.serviceVehiculeVehicule.etat">Etat</span></dt>
+          <dd>
+            <span [scTranslate]="'serviceVehiculeApp.EtatVehicule.' + (vehiculeRef.etat ?? 'null')">{{
+              { null: '', DISPONIBLE: 'DISPONIBLE', MAINTENANCE: 'MAINTENANCE', EN_PANE: 'EN_PANE' }[vehiculeRef.etat ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span scTranslate="serviceVehiculeApp.serviceVehiculeVehicule.aGps">A Gps</span></dt>
+          <dd>
+            <span>{{ vehiculeRef.aGps }}</span>
+          </dd>
+          <dt><span scTranslate="serviceVehiculeApp.serviceVehiculeVehicule.coordonneeActuelle">Coordonnee Actuelle</span></dt>
+          <dd>
+            @if (vehicule()!.coordonneeActuelle) {
+              <div>
+                <a [routerLink]="['/servicevehicule/coordonnees', vehicule()!.coordonneeActuelle?.id, 'view']">{{
+                  vehiculeRef.coordonneeActuelle?.id
+                }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span scTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/servicevehicule/vehicule', vehiculeRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span scTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,13 @@
+{
+  "serviceVehiculeApp": {
+    "TypeCamion": {
+      "null": "",
+      "PLATEAU": "PLATEAU",
+      "REMORQUE": "REMORQUE",
+      "BENNE": "BENNE",
+      "TRACTEUR_ROUTIER": "TRACTEUR_ROUTIER",
+      "CITERNE": "CITERNE",
+      "FRIGROFIQUE": "FRIGROFIQUE"
+    }
+  }
+}

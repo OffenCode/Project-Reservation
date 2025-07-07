@@ -1,0 +1,11 @@
+id;matricule;marque;annee;proprietaire_id;status;etat;a_gps
+1;arrange;neatly woot;30;3887;NON_AFFECTE;DISPONIBLE;false
+2;pleasant noisily within;informal and lest;8075;23091;AFFECTE;MAINTENANCE;true
+3;victoriously;as regarding seldom;18284;11480;CHARGE;DISPONIBLE;true
+4;phooey;phew when;22491;5762;AFFECTE;MAINTENANCE;false
+5;opposite owlishly;next lest;32400;20449;NON_AFFECTE;MAINTENANCE;true
+6;sardonic runny;worldly corner via;11254;15182;NON_CHARGE;MAINTENANCE;false
+7;unto fooey athwart;why;29641;3979;AFFECTE;MAINTENANCE;true
+8;save cautiously psst;lasting stump severe;20128;12365;AFFECTE;EN_PANE;true
+9;finer imaginary hm;gracious difficult;22150;26528;CHARGE;DISPONIBLE;false
+10;pfft hoick;geez regarding yieldingly;22675;16602;NON_AFFECTE;MAINTENANCE;true

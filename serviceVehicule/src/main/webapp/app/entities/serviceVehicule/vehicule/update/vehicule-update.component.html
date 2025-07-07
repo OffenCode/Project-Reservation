@@ -1,0 +1,141 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="sc-vehicule-heading"
+        data-cy="VehiculeCreateUpdateHeading"
+        scTranslate="serviceVehiculeApp.serviceVehiculeVehicule.home.createOrEditLabel"
+      >
+        Create or edit a Vehicule
+      </h2>
+
+      <div>
+        <sc-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" scTranslate="serviceVehiculeApp.serviceVehiculeVehicule.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let matriculeRef = editForm.get('matricule')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_matricule" scTranslate="serviceVehiculeApp.serviceVehiculeVehicule.matricule"
+            >Matricule</label
+          >
+          <input type="text" class="form-control" name="matricule" id="field_matricule" data-cy="matricule" formControlName="matricule" />
+          @if (matriculeRef.invalid && (matriculeRef.dirty || matriculeRef.touched)) {
+            <div>
+              @if (editForm.get('matricule')?.errors?.required) {
+                <small class="form-text text-danger" scTranslate="entity.validation.required">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let marqueRef = editForm.get('marque')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_marque" scTranslate="serviceVehiculeApp.serviceVehiculeVehicule.marque">Marque</label>
+          <input type="text" class="form-control" name="marque" id="field_marque" data-cy="marque" formControlName="marque" />
+          @if (marqueRef.invalid && (marqueRef.dirty || marqueRef.touched)) {
+            <div></div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_annee" scTranslate="serviceVehiculeApp.serviceVehiculeVehicule.annee">Annee</label>
+          <input type="number" class="form-control" name="annee" id="field_annee" data-cy="annee" formControlName="annee" />
+        </div>
+
+        @let proprietaireIdRef = editForm.get('proprietaireId')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_proprietaireId" scTranslate="serviceVehiculeApp.serviceVehiculeVehicule.proprietaireId"
+            >Proprietaire Id</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="proprietaireId"
+            id="field_proprietaireId"
+            data-cy="proprietaireId"
+            formControlName="proprietaireId"
+          />
+          @if (proprietaireIdRef.invalid && (proprietaireIdRef.dirty || proprietaireIdRef.touched)) {
+            <div>
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('proprietaireId')?.errors?.number"
+                scTranslate="entity.validation.number"
+                >This field should be a number.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_status" scTranslate="serviceVehiculeApp.serviceVehiculeVehicule.status">Status</label>
+          <select class="form-control" name="status" formControlName="status" id="field_status" data-cy="status">
+            <option [ngValue]="null">{{ 'serviceVehiculeApp.Status.null' | translate }}</option>
+            @for (status of statusValues; track $index) {
+              <option [value]="status">{{ 'serviceVehiculeApp.Status.' + status | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_etat" scTranslate="serviceVehiculeApp.serviceVehiculeVehicule.etat">Etat</label>
+          <select class="form-control" name="etat" formControlName="etat" id="field_etat" data-cy="etat">
+            <option [ngValue]="null">{{ 'serviceVehiculeApp.EtatVehicule.null' | translate }}</option>
+            @for (etatVehicule of etatVehiculeValues; track $index) {
+              <option [value]="etatVehicule">{{ 'serviceVehiculeApp.EtatVehicule.' + etatVehicule | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_aGps" scTranslate="serviceVehiculeApp.serviceVehiculeVehicule.aGps">A Gps</label>
+          <input type="checkbox" class="form-check" name="aGps" id="field_aGps" data-cy="aGps" formControlName="aGps" />
+        </div>
+
+        <div class="mb-3">
+          <label
+            class="form-label"
+            for="field_coordonneeActuelle"
+            scTranslate="serviceVehiculeApp.serviceVehiculeVehicule.coordonneeActuelle"
+            >Coordonnee Actuelle</label
+          >
+          <select
+            class="form-control"
+            id="field_coordonneeActuelle"
+            data-cy="coordonneeActuelle"
+            name="coordonneeActuelle"
+            formControlName="coordonneeActuelle"
+            [compareWith]="compareCoordonnees"
+          >
+            <option [ngValue]="null"></option>
+            @for (coordonneesOption of coordonneeActuellesCollection; track $index) {
+              <option [ngValue]="coordonneesOption">{{ coordonneesOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span scTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span scTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

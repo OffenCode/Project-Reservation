@@ -1,0 +1,64 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (camion(); as camionRef) {
+      <div>
+        <h2 data-cy="camionDetailsHeading"><span scTranslate="serviceVehiculeApp.serviceVehiculeCamion.detail.title">Camion</span></h2>
+
+        <hr />
+
+        <sc-alert-error />
+
+        <sc-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span scTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ camionRef.id }}</span>
+          </dd>
+          <dt><span scTranslate="serviceVehiculeApp.serviceVehiculeCamion.nbEssieux">Nb Essieux</span></dt>
+          <dd>
+            <span>{{ camionRef.nbEssieux }}</span>
+          </dd>
+          <dt><span scTranslate="serviceVehiculeApp.serviceVehiculeCamion.longueur">Longueur</span></dt>
+          <dd>
+            <span>{{ camionRef.longueur }}</span>
+          </dd>
+          <dt><span scTranslate="serviceVehiculeApp.serviceVehiculeCamion.hauteur">Hauteur</span></dt>
+          <dd>
+            <span>{{ camionRef.hauteur }}</span>
+          </dd>
+          <dt><span scTranslate="serviceVehiculeApp.serviceVehiculeCamion.type">Type</span></dt>
+          <dd>
+            <span [scTranslate]="'serviceVehiculeApp.TypeCamion.' + (camionRef.type ?? 'null')">{{
+              {
+                null: '',
+                PLATEAU: 'PLATEAU',
+                REMORQUE: 'REMORQUE',
+                BENNE: 'BENNE',
+                TRACTEUR_ROUTIER: 'TRACTEUR_ROUTIER',
+                CITERNE: 'CITERNE',
+                FRIGROFIQUE: 'FRIGROFIQUE',
+              }[camionRef.type ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span scTranslate="serviceVehiculeApp.serviceVehiculeCamion.vehicule">Vehicule</span></dt>
+          <dd>
+            @if (camion()!.vehicule) {
+              <div>
+                <a [routerLink]="['/servicevehicule/vehicule', camion()!.vehicule?.id, 'view']">{{ camionRef.vehicule?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span scTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/servicevehicule/camion', camionRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span scTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,64 @@
+{
+  "annotations": {
+    "changelogDate": "20250707091056"
+  },
+  "applications": ["serviceVehicule"],
+  "clientRootFolder": "serviceVehicule",
+  "databaseType": "sql",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "matricule",
+      "fieldType": "String",
+      "fieldValidateRules": ["unique", "required"]
+    },
+    {
+      "fieldName": "marque",
+      "fieldType": "String",
+      "fieldValidateRules": ["unique"]
+    },
+    {
+      "fieldName": "annee",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "proprietaireId",
+      "fieldType": "Long",
+      "fieldValidateRules": ["unique"]
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "Status",
+      "fieldValues": "NON_CHARGE,CHARGE,AFFECTE,NON_AFFECTE"
+    },
+    {
+      "fieldName": "etat",
+      "fieldType": "EtatVehicule",
+      "fieldValues": "DISPONIBLE,MAINTENANCE,EN_PANE"
+    },
+    {
+      "fieldName": "aGps",
+      "fieldType": "Boolean"
+    }
+  ],
+  "microserviceName": "serviceVehicule",
+  "name": "Vehicule",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "coordonnees",
+      "relationshipName": "coordonneeActuelle",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "camion",
+      "otherEntityRelationshipName": "vehicule",
+      "relationshipName": "camion",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

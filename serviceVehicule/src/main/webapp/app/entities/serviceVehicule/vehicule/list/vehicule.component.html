@@ -1,0 +1,182 @@
+<div>
+  <h2 id="page-heading" data-cy="VehiculeHeading">
+    <span scTranslate="serviceVehiculeApp.serviceVehiculeVehicule.home.title">Vehicules</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span scTranslate="serviceVehiculeApp.serviceVehiculeVehicule.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-vehicule"
+        [routerLink]="['/servicevehicule/vehicule/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span scTranslate="serviceVehiculeApp.serviceVehiculeVehicule.home.createLabel">Create a new Vehicule</span>
+      </button>
+    </div>
+  </h2>
+
+  <sc-alert-error />
+
+  <sc-alert />
+
+  @if (vehicules().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span scTranslate="serviceVehiculeApp.serviceVehiculeVehicule.home.notFound">No Vehicules found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr scSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" scSortBy="id">
+              <div class="d-flex">
+                <span scTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" scSortBy="matricule">
+              <div class="d-flex">
+                <span scTranslate="serviceVehiculeApp.serviceVehiculeVehicule.matricule">Matricule</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" scSortBy="marque">
+              <div class="d-flex">
+                <span scTranslate="serviceVehiculeApp.serviceVehiculeVehicule.marque">Marque</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" scSortBy="annee">
+              <div class="d-flex">
+                <span scTranslate="serviceVehiculeApp.serviceVehiculeVehicule.annee">Annee</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" scSortBy="proprietaireId">
+              <div class="d-flex">
+                <span scTranslate="serviceVehiculeApp.serviceVehiculeVehicule.proprietaireId">Proprietaire Id</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" scSortBy="status">
+              <div class="d-flex">
+                <span scTranslate="serviceVehiculeApp.serviceVehiculeVehicule.status">Status</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" scSortBy="etat">
+              <div class="d-flex">
+                <span scTranslate="serviceVehiculeApp.serviceVehiculeVehicule.etat">Etat</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" scSortBy="aGps">
+              <div class="d-flex">
+                <span scTranslate="serviceVehiculeApp.serviceVehiculeVehicule.aGps">A Gps</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" scSortBy="coordonneeActuelle.id">
+              <div class="d-flex">
+                <span scTranslate="serviceVehiculeApp.serviceVehiculeVehicule.coordonneeActuelle">Coordonnee Actuelle</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (vehicule of vehicules(); track trackId(vehicule)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/servicevehicule/vehicule', vehicule.id, 'view']">{{ vehicule.id }}</a>
+              </td>
+              <td>{{ vehicule.matricule }}</td>
+              <td>{{ vehicule.marque }}</td>
+              <td>{{ vehicule.annee }}</td>
+              <td>{{ vehicule.proprietaireId }}</td>
+              <td [scTranslate]="'serviceVehiculeApp.Status.' + (vehicule.status ?? 'null')">
+                {{
+                  { null: '', NON_CHARGE: 'NON_CHARGE', CHARGE: 'CHARGE', AFFECTE: 'AFFECTE', NON_AFFECTE: 'NON_AFFECTE' }[
+                    vehicule.status ?? 'null'
+                  ]
+                }}
+              </td>
+              <td [scTranslate]="'serviceVehiculeApp.EtatVehicule.' + (vehicule.etat ?? 'null')">
+                {{ { null: '', DISPONIBLE: 'DISPONIBLE', MAINTENANCE: 'MAINTENANCE', EN_PANE: 'EN_PANE' }[vehicule.etat ?? 'null'] }}
+              </td>
+              <td>{{ vehicule.aGps }}</td>
+              <td>
+                @if (vehicule.coordonneeActuelle) {
+                  <div>
+                    <a [routerLink]="['/servicevehicule/coordonnees', vehicule.coordonneeActuelle.id, 'view']">{{
+                      vehicule.coordonneeActuelle.id
+                    }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a
+                    [routerLink]="['/servicevehicule/vehicule', vehicule.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" scTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/servicevehicule/vehicule', vehicule.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" scTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(vehicule)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" scTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (vehicules().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <sc-item-count [params]="{ page, totalItems, itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        ></ngb-pagination>
+      </div>
+    </div>
+  }
+</div>

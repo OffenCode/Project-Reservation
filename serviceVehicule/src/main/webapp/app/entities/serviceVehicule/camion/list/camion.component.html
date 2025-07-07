@@ -1,0 +1,160 @@
+<div>
+  <h2 id="page-heading" data-cy="CamionHeading">
+    <span scTranslate="serviceVehiculeApp.serviceVehiculeCamion.home.title">Camions</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span scTranslate="serviceVehiculeApp.serviceVehiculeCamion.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-camion"
+        [routerLink]="['/servicevehicule/camion/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span scTranslate="serviceVehiculeApp.serviceVehiculeCamion.home.createLabel">Create a new Camion</span>
+      </button>
+    </div>
+  </h2>
+
+  <sc-alert-error />
+
+  <sc-alert />
+
+  @if (camions().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span scTranslate="serviceVehiculeApp.serviceVehiculeCamion.home.notFound">No Camions found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr scSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" scSortBy="id">
+              <div class="d-flex">
+                <span scTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" scSortBy="nbEssieux">
+              <div class="d-flex">
+                <span scTranslate="serviceVehiculeApp.serviceVehiculeCamion.nbEssieux">Nb Essieux</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" scSortBy="longueur">
+              <div class="d-flex">
+                <span scTranslate="serviceVehiculeApp.serviceVehiculeCamion.longueur">Longueur</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" scSortBy="hauteur">
+              <div class="d-flex">
+                <span scTranslate="serviceVehiculeApp.serviceVehiculeCamion.hauteur">Hauteur</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" scSortBy="type">
+              <div class="d-flex">
+                <span scTranslate="serviceVehiculeApp.serviceVehiculeCamion.type">Type</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" scSortBy="vehicule.id">
+              <div class="d-flex">
+                <span scTranslate="serviceVehiculeApp.serviceVehiculeCamion.vehicule">Vehicule</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (camion of camions(); track trackId(camion)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/servicevehicule/camion', camion.id, 'view']">{{ camion.id }}</a>
+              </td>
+              <td>{{ camion.nbEssieux }}</td>
+              <td>{{ camion.longueur }}</td>
+              <td>{{ camion.hauteur }}</td>
+              <td [scTranslate]="'serviceVehiculeApp.TypeCamion.' + (camion.type ?? 'null')">
+                {{
+                  {
+                    null: '',
+                    PLATEAU: 'PLATEAU',
+                    REMORQUE: 'REMORQUE',
+                    BENNE: 'BENNE',
+                    TRACTEUR_ROUTIER: 'TRACTEUR_ROUTIER',
+                    CITERNE: 'CITERNE',
+                    FRIGROFIQUE: 'FRIGROFIQUE',
+                  }[camion.type ?? 'null']
+                }}
+              </td>
+              <td>
+                @if (camion.vehicule) {
+                  <div>
+                    <a [routerLink]="['/servicevehicule/vehicule', camion.vehicule.id, 'view']">{{ camion.vehicule.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a
+                    [routerLink]="['/servicevehicule/camion', camion.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" scTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/servicevehicule/camion', camion.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" scTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(camion)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" scTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (camions().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <sc-item-count [params]="{ page, totalItems, itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        ></ngb-pagination>
+      </div>
+    </div>
+  }
+</div>

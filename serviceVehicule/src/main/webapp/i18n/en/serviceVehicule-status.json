@@ -1,0 +1,11 @@
+{
+  "serviceVehiculeApp": {
+    "Status": {
+      "null": "",
+      "NON_CHARGE": "NON_CHARGE",
+      "CHARGE": "CHARGE",
+      "AFFECTE": "AFFECTE",
+      "NON_AFFECTE": "NON_AFFECTE"
+    }
+  }
+}

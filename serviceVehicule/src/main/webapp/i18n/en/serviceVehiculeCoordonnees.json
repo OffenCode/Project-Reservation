@@ -1,0 +1,27 @@
+{
+  "serviceVehiculeApp": {
+    "serviceVehiculeCoordonnees": {
+      "home": {
+        "title": "Coordonnees",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Coordonnees",
+        "createOrEditLabel": "Create or edit a Coordonnees",
+        "notFound": "No Coordonnees found"
+      },
+      "created": "A new Coordonnees is created with identifier {{ param }}",
+      "updated": "A Coordonnees is updated with identifier {{ param }}",
+      "deleted": "A Coordonnees is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Coordonnees {{ id }}?"
+      },
+      "detail": {
+        "title": "Coordonnees"
+      },
+      "id": "ID",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "timestamp": "Timestamp",
+      "vehicule": "Vehicule"
+    }
+  }
+}

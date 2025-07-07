@@ -1,0 +1,93 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="sc-camion-heading"
+        data-cy="CamionCreateUpdateHeading"
+        scTranslate="serviceVehiculeApp.serviceVehiculeCamion.home.createOrEditLabel"
+      >
+        Create or edit a Camion
+      </h2>
+
+      <div>
+        <sc-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" scTranslate="serviceVehiculeApp.serviceVehiculeCamion.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_nbEssieux" scTranslate="serviceVehiculeApp.serviceVehiculeCamion.nbEssieux"
+            >Nb Essieux</label
+          >
+          <input type="number" class="form-control" name="nbEssieux" id="field_nbEssieux" data-cy="nbEssieux" formControlName="nbEssieux" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_longueur" scTranslate="serviceVehiculeApp.serviceVehiculeCamion.longueur">Longueur</label>
+          <input type="number" class="form-control" name="longueur" id="field_longueur" data-cy="longueur" formControlName="longueur" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_hauteur" scTranslate="serviceVehiculeApp.serviceVehiculeCamion.hauteur">Hauteur</label>
+          <input type="number" class="form-control" name="hauteur" id="field_hauteur" data-cy="hauteur" formControlName="hauteur" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_type" scTranslate="serviceVehiculeApp.serviceVehiculeCamion.type">Type</label>
+          <select class="form-control" name="type" formControlName="type" id="field_type" data-cy="type">
+            <option [ngValue]="null">{{ 'serviceVehiculeApp.TypeCamion.null' | translate }}</option>
+            @for (typeCamion of typeCamionValues; track $index) {
+              <option [value]="typeCamion">{{ 'serviceVehiculeApp.TypeCamion.' + typeCamion | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_vehicule" scTranslate="serviceVehiculeApp.serviceVehiculeCamion.vehicule">Vehicule</label>
+          <select
+            class="form-control"
+            id="field_vehicule"
+            data-cy="vehicule"
+            name="vehicule"
+            formControlName="vehicule"
+            [compareWith]="compareVehicule"
+          >
+            @if (editForm.get(['vehicule'])!.value === null) {
+              <option [ngValue]="null" selected></option>
+            }
+            @for (vehiculeOption of vehiculesCollection; track $index) {
+              <option [ngValue]="vehiculeOption">{{ vehiculeOption.id }}</option>
+            }
+          </select>
+        </div>
+        @if (editForm.get(['vehicule'])!.invalid && (editForm.get(['vehicule'])!.dirty || editForm.get(['vehicule'])!.touched)) {
+          <div>
+            @if (editForm.get(['vehicule'])?.errors?.required) {
+              <small class="form-text text-danger" scTranslate="entity.validation.required">This field is required.</small>
+            }
+          </div>
+        }
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span scTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span scTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

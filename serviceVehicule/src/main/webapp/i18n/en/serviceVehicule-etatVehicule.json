@@ -1,0 +1,10 @@
+{
+  "serviceVehiculeApp": {
+    "EtatVehicule": {
+      "null": "",
+      "DISPONIBLE": "DISPONIBLE",
+      "MAINTENANCE": "MAINTENANCE",
+      "EN_PANE": "EN_PANE"
+    }
+  }
+}
