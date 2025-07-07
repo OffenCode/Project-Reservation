@@ -1,0 +1,14 @@
+{
+  "generator-jhipster": {
+    "appsFolders": ["gateway", "serviceVehicule", "serviceReservation"],
+    "clusteredDbApps": [],
+    "deploymentType": "docker-compose",
+    "directoryPath": "../",
+    "dockerRepositoryName": "diabrail",
+    "gatewayType": "SpringCloudGateway",
+    "jhipsterVersion": "8.11.0",
+    "jwtSecretKey": "Y2Q5YzQ5NmEzMjNhNWMzMTUzNTBjZDEzYTIwZTJhNDY4N2EyNjMwN2VjMjgyNjJjZWE0OWY3OTY1MmViNzA2NDlkNzMzNTk0YjE2YzQzZjY0Y2E1ZTVmOTk0YzlhZTE4NDQ1Zg==",
+    "monitoring": "no",
+    "serviceDiscoveryType": "consul"
+  }
+}

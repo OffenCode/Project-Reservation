@@ -1,0 +1,10 @@
+#common configuration shared between all applications
+configserver:
+  name: Service Registry
+  status: Connected to Consul running in Docker
+
+jhipster:
+  security:
+    authentication:
+      jwt:
+        base64-secret: Y2Q5YzQ5NmEzMjNhNWMzMTUzNTBjZDEzYTIwZTJhNDY4N2EyNjMwN2VjMjgyNjJjZWE0OWY3OTY1MmViNzA2NDlkNzMzNTk0YjE2YzQzZjY0Y2E1ZTVmOTk0YzlhZTE4NDQ1Zg==

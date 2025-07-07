@@ -1,0 +1,55 @@
+{
+  "name": "workspaces",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Description for Workspaces",
+  "license": "UNLICENSED",
+  "workspaces": {
+    "packages": [
+      "gateway",
+      "serviceVehicule",
+      "serviceReservation"
+    ]
+  },
+  "scripts": {
+    "backend:build-cache": "concurrently npm:backend:build-cache:gateway npm:backend:build-cache:serviceVehicule npm:backend:build-cache:serviceReservation",
+    "backend:build-cache:gateway": "npm run backend:build-cache --workspace gateway --if-present",
+    "backend:build-cache:serviceReservation": "npm run backend:build-cache --workspace serviceReservation --if-present",
+    "backend:build-cache:serviceVehicule": "npm run backend:build-cache --workspace serviceVehicule --if-present",
+    "ci:backend:test": "npm run ci:backend:test --workspaces --if-present",
+    "ci:e2e:package": "npm run ci:docker:build --workspaces --if-present && npm run java:docker --workspaces --if-present",
+    "ci:e2e:prepare": "npm run docker-compose",
+    "ci:e2e:run": "npm run e2e:headless --workspaces --if-present",
+    "ci:e2e:teardown": "docker compose -f docker-compose/docker-compose.yml down -v",
+    "ci:frontend:test": "npm run ci:frontend:test --workspaces --if-present",
+    "docker-compose": "docker compose -f docker-compose/docker-compose.yml up --wait",
+    "java:docker": "concurrently npm:java:docker:gateway npm:java:docker:serviceVehicule npm:java:docker:serviceReservation",
+    "java:docker:arm64": "concurrently npm:java:docker:arm64:gateway npm:java:docker:arm64:serviceVehicule npm:java:docker:arm64:serviceReservation",
+    "java:docker:arm64:gateway": "npm run java:docker:arm64 --workspace gateway --if-present",
+    "java:docker:arm64:serviceReservation": "npm run java:docker:arm64 --workspace serviceReservation --if-present",
+    "java:docker:arm64:serviceVehicule": "npm run java:docker:arm64 --workspace serviceVehicule --if-present",
+    "java:docker:gateway": "npm run java:docker --workspace gateway --if-present",
+    "java:docker:serviceReservation": "npm run java:docker --workspace serviceReservation --if-present",
+    "java:docker:serviceVehicule": "npm run java:docker --workspace serviceVehicule --if-present",
+    "prettier:check": "prettier --check \"{,src/**/,webpack/,.blueprint/**/}*.{md,json,yml,js,cjs,mjs,ts,cts,mts}\"",
+    "prettier:format": "prettier --write \"{,src/**/,webpack/,.blueprint/**/}*.{md,json,yml,js,cjs,mjs,ts,cts,mts}\"",
+    "watch": "concurrently npm:watch:gateway npm:watch:serviceVehicule npm:watch:serviceReservation",
+    "watch:gateway": "npm run watch --workspace gateway --if-present",
+    "watch:serviceReservation": "npm run watch --workspace serviceReservation --if-present",
+    "watch:serviceVehicule": "npm run watch --workspace serviceVehicule --if-present",
+    "webapp:test": "npm run webapp:test --workspaces --if-present"
+  },
+  "overrides": {
+    "browser-sync": "3.0.4",
+    "webpack": "5.99.7"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "concurrently": "9.1.2",
+    "prettier": "3.5.3",
+    "prettier-plugin-java": "2.6.7",
+    "prettier-plugin-packagejson": "2.5.11",
+    "rxjs": "7.8.2"
+  },
+  "engines": {}
+}

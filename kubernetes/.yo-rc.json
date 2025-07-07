@@ -1,0 +1,21 @@
+{
+  "generator-jhipster": {
+    "appsFolders": ["gateway", "serviceVehicule", "serviceReservation"],
+    "clusteredDbApps": ["store"],
+    "dbRandomPassword": "92f5a2ad7b87fdcb9f0f90668b49d83b17f1ef30dce38733fc549a296486",
+    "deploymentType": "kubernetes",
+    "directoryPath": "../",
+    "dockerPushCommand": "docker push",
+    "dockerRepositoryName": "diabrail",
+    "ingressDomain": "",
+    "istio": false,
+    "jhipsterVersion": "8.11.0",
+    "jwtSecretKey": "MTk0NjY1OTQyYTU1YWRhM2ZiNmViMDdjMmYxM2ExM2MwNTA5NzlhNTExYWI2MTQ5NWVjZWE0YzZjYjBkMWI0MmIwZWI3NjQyNDc2NGVmN2Y3ZjBjZjMyYjdlZjZmZGQ4MTg2Nw==",
+    "kubernetesNamespace": "clombe",
+    "kubernetesServiceType": "LoadBalancer",
+    "kubernetesStorageClassName": "",
+    "kubernetesUseDynamicStorage": true,
+    "monitoring": "no",
+    "serviceDiscoveryType": "consul"
+  }
+}

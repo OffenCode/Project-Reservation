@@ -1,0 +1,216 @@
+application {
+    config {
+        baseName gateway
+        applicationType gateway
+        packageName sn.clombe.gateway
+        serviceDiscoveryType consul
+        authenticationType oauth2
+        cacheProvider hazelcast
+        buildTool maven
+        prodDatabaseType postgresql
+        devDatabaseType postgresql
+        clientFramework angular
+        microfrontends [serviceVehicule, serviceReservation]
+        clientTheme united
+        jhiPrefix sc
+        serverPort 8081
+        messageBroker kafka
+    }
+    entities Client, Admin, Proprietaire, Chauffeur, Coordonnees
+    dto * with mapstruct
+    service * with serviceClass
+    service * with serviceImpl
+    paginate * with pagination
+}
+
+application {
+    config {
+        baseName serviceVehicule
+        applicationType microservice
+        packageName sn.clombe.vehicule
+        serviceDiscoveryType consul
+        authenticationType oauth2
+        prodDatabaseType postgresql
+        devDatabaseType postgresql
+        clientFramework angular
+        cacheProvider hazelcast
+        buildTool maven
+        clientTheme united
+        jhiPrefix sc
+        serverPort 8083
+        messageBroker kafka
+    }
+    entities Vehicule, Camion, Coordonnees
+    dto * with mapstruct
+    service * with serviceClass
+    service * with serviceImpl
+    paginate * with pagination
+
+}
+
+application {
+    config {
+        baseName serviceReservation
+        applicationType microservice
+        packageName sn.clombe.reservation
+        serviceDiscoveryType consul
+        authenticationType oauth2
+        prodDatabaseType postgresql
+        devDatabaseType postgresql
+        clientFramework angular
+        cacheProvider hazelcast
+        buildTool maven
+        clientTheme united
+        jhiPrefix sc
+        serverPort 8085
+        
+        messageBroker kafka
+    }
+    entities Reservation, Zone, Coordonnees
+    dto * with mapstruct
+    service * with serviceClass
+    service * with serviceImpl
+    paginate * with pagination
+}
+
+
+entity Admin {
+    organisation String
+}
+
+entity Client {
+    ninea String unique required,
+    registreCommerce Integer,
+    adresse String,
+    telephone String
+}
+
+entity Proprietaire {
+    ninea String unique required,
+    adresse String,
+    telephone String
+}
+
+entity Chauffeur {
+    numeroPermis String unique required
+    adresse String,
+    telephone String,
+    dateNaissance LocalDate
+}
+
+entity Coordonnees {
+    latitude Double,
+    longitude Double,
+    timestamp Instant
+}
+
+entity Vehicule {
+    matricule String unique required,
+    marque String unique,
+    annee Integer
+    proprietaireId Long unique required,
+    status Status,
+    etat EtatVehicule,
+    aGps Boolean
+    proprietaireId Long unique,
+}
+
+entity Camion {
+    nbEssieux Integer,
+    longueur Integer,
+    hauteur Integer,
+    type TypeCamion
+}
+
+entity Reservation {
+    prix BigDecimal required min(0),
+    status StatusReservation,
+    dateDepat LocalDate,
+    dateArrivee LocalDate,
+    heureDepart Integer,
+    heureArrivee Integer,
+    produitId Long,
+    vehiculeId Long
+}
+
+entity Zone {
+    nom String,
+    description String
+}
+
+
+enum EtatVehicule {
+    DISPONIBLE,
+    MAINTENANCE,
+    EN_PANE
+}
+
+enum TypeCamion {
+    PLATEAU,
+    REMORQUE,
+    BENNE,
+    TRACTEUR_ROUTIER,
+    CITERNE,
+    FRIGROFIQUE
+}
+
+enum StatusReservation{
+    VALIDE,
+    EN_COURS,
+    ANNULE
+}
+
+enum Status {
+    NON_CHARGE,
+    CHARGE,
+    AFFECTE,
+    NON_AFFECTE
+}
+
+
+enum ModePaiement {
+    CARTE_DE_CREDIT,
+    PAYPAL,
+    VIREMENT_BANCAIRE,
+    ESPECES
+}
+
+
+relationship OneToOne {
+    Zone{coordonnees} to Coordonnees,
+    Admin{user(login) required} to User with builtInEntity,
+    Client{user(login) required} to User with builtInEntity,
+    Proprietaire{user(login) required} to User with builtInEntity,
+    Chauffeur{user(login) required} to User with builtInEntity,
+    Camion{vehicule required} to Vehicule {Camion},
+    Vehicule {coordonneeActuelle} to Coordonnees,
+    Client {coordonneeActuelle} to Coordonnees,
+   // Proprietaire {coordonneeActuelle} to Coordonnees,
+
+}
+
+relationship OneToMany {
+    Admin{proprietaires} to Proprietaire{admin},
+    Proprietaire{chauffeur} to Chauffeur{proprietaire required } ,
+    Zone{reservation} to Reservation{zone},
+    Admin{client} to Client{admin}
+}
+
+
+deployment {
+    deploymentType docker-compose
+    serviceDiscoveryType consul
+    appsFolders [gateway, serviceVehicule, serviceReservation]
+    dockerRepositoryName  "diabrail"
+}
+
+deployment {
+    deploymentType kubernetes
+    appsFolders [gateway, serviceVehicule, serviceReservation]
+    clusteredDbApps [store]
+    kubernetesNamespace clombe
+    kubernetesUseDynamicStorage true
+    kubernetesStorageClassName ""
+    serviceDiscoveryType consul
+    dockerRepositoryName  "diabrail"
+}

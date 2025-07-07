@@ -1,0 +1,18 @@
+apiVersion: skaffold/v1
+kind: Config
+build:
+  artifacts:
+    - image: diabrail/gateway
+      context: ../gateway
+      jib: {}
+    - image: diabrail/servicevehicule
+      context: ../serviceVehicule
+      jib: {}
+    - image: diabrail/servicereservation
+      context: ../serviceReservation
+      jib: {}
+  tagPolicy:
+    envTemplate:
+      template: '{{.IMAGE_NAME}}:latest'
+deploy:
+  kustomize: {}
