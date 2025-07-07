@@ -1,0 +1,182 @@
+<div>
+  <h2 id="page-heading" data-cy="ReservationHeading">
+    <span scTranslate="serviceReservationApp.serviceReservationReservation.home.title">Reservations</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span scTranslate="serviceReservationApp.serviceReservationReservation.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-reservation"
+        [routerLink]="['/servicereservation/reservation/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span scTranslate="serviceReservationApp.serviceReservationReservation.home.createLabel">Create a new Reservation</span>
+      </button>
+    </div>
+  </h2>
+
+  <sc-alert-error />
+
+  <sc-alert />
+
+  @if (reservations().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span scTranslate="serviceReservationApp.serviceReservationReservation.home.notFound">No Reservations found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr scSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" scSortBy="id">
+              <div class="d-flex">
+                <span scTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" scSortBy="prix">
+              <div class="d-flex">
+                <span scTranslate="serviceReservationApp.serviceReservationReservation.prix">Prix</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" scSortBy="status">
+              <div class="d-flex">
+                <span scTranslate="serviceReservationApp.serviceReservationReservation.status">Status</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" scSortBy="dateDepat">
+              <div class="d-flex">
+                <span scTranslate="serviceReservationApp.serviceReservationReservation.dateDepat">Date Depat</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" scSortBy="dateArrivee">
+              <div class="d-flex">
+                <span scTranslate="serviceReservationApp.serviceReservationReservation.dateArrivee">Date Arrivee</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" scSortBy="heureDepart">
+              <div class="d-flex">
+                <span scTranslate="serviceReservationApp.serviceReservationReservation.heureDepart">Heure Depart</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" scSortBy="heureArrivee">
+              <div class="d-flex">
+                <span scTranslate="serviceReservationApp.serviceReservationReservation.heureArrivee">Heure Arrivee</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" scSortBy="produitId">
+              <div class="d-flex">
+                <span scTranslate="serviceReservationApp.serviceReservationReservation.produitId">Produit Id</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" scSortBy="vehiculeId">
+              <div class="d-flex">
+                <span scTranslate="serviceReservationApp.serviceReservationReservation.vehiculeId">Vehicule Id</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" scSortBy="zone.id">
+              <div class="d-flex">
+                <span scTranslate="serviceReservationApp.serviceReservationReservation.zone">Zone</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (reservation of reservations(); track trackId(reservation)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/servicereservation/reservation', reservation.id, 'view']">{{ reservation.id }}</a>
+              </td>
+              <td>{{ reservation.prix }}</td>
+              <td [scTranslate]="'serviceReservationApp.StatusReservation.' + (reservation.status ?? 'null')">
+                {{ { null: '', VALIDE: 'VALIDE', EN_COURS: 'EN_COURS', ANNULE: 'ANNULE' }[reservation.status ?? 'null'] }}
+              </td>
+              <td>{{ reservation.dateDepat | formatMediumDate }}</td>
+              <td>{{ reservation.dateArrivee | formatMediumDate }}</td>
+              <td>{{ reservation.heureDepart }}</td>
+              <td>{{ reservation.heureArrivee }}</td>
+              <td>{{ reservation.produitId }}</td>
+              <td>{{ reservation.vehiculeId }}</td>
+              <td>
+                @if (reservation.zone) {
+                  <div>
+                    <a [routerLink]="['/servicereservation/zone', reservation.zone.id, 'view']">{{ reservation.zone.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a
+                    [routerLink]="['/servicereservation/reservation', reservation.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" scTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/servicereservation/reservation', reservation.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" scTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(reservation)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" scTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (reservations().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <sc-item-count [params]="{ page, totalItems, itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        ></ngb-pagination>
+      </div>
+    </div>
+  }
+</div>

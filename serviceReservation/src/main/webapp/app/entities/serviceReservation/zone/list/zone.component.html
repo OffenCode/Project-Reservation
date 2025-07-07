@@ -1,0 +1,124 @@
+<div>
+  <h2 id="page-heading" data-cy="ZoneHeading">
+    <span scTranslate="serviceReservationApp.serviceReservationZone.home.title">Zones</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span scTranslate="serviceReservationApp.serviceReservationZone.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-zone"
+        [routerLink]="['/servicereservation/zone/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span scTranslate="serviceReservationApp.serviceReservationZone.home.createLabel">Create a new Zone</span>
+      </button>
+    </div>
+  </h2>
+
+  <sc-alert-error />
+
+  <sc-alert />
+
+  @if (zones().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span scTranslate="serviceReservationApp.serviceReservationZone.home.notFound">No Zones found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr scSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" scSortBy="id">
+              <div class="d-flex">
+                <span scTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" scSortBy="nom">
+              <div class="d-flex">
+                <span scTranslate="serviceReservationApp.serviceReservationZone.nom">Nom</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" scSortBy="description">
+              <div class="d-flex">
+                <span scTranslate="serviceReservationApp.serviceReservationZone.description">Description</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" scSortBy="coordonnees.id">
+              <div class="d-flex">
+                <span scTranslate="serviceReservationApp.serviceReservationZone.coordonnees">Coordonnees</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (zone of zones(); track trackId(zone)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/servicereservation/zone', zone.id, 'view']">{{ zone.id }}</a>
+              </td>
+              <td>{{ zone.nom }}</td>
+              <td>{{ zone.description }}</td>
+              <td>
+                @if (zone.coordonnees) {
+                  <div>
+                    <a [routerLink]="['/servicereservation/coordonnees', zone.coordonnees.id, 'view']">{{ zone.coordonnees.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/servicereservation/zone', zone.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" scTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/servicereservation/zone', zone.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" scTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(zone)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" scTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (zones().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <sc-item-count [params]="{ page, totalItems, itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        ></ngb-pagination>
+      </div>
+    </div>
+  }
+</div>

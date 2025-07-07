@@ -1,0 +1,74 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (reservation(); as reservationRef) {
+      <div>
+        <h2 data-cy="reservationDetailsHeading">
+          <span scTranslate="serviceReservationApp.serviceReservationReservation.detail.title">Reservation</span>
+        </h2>
+
+        <hr />
+
+        <sc-alert-error />
+
+        <sc-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span scTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ reservationRef.id }}</span>
+          </dd>
+          <dt><span scTranslate="serviceReservationApp.serviceReservationReservation.prix">Prix</span></dt>
+          <dd>
+            <span>{{ reservationRef.prix }}</span>
+          </dd>
+          <dt><span scTranslate="serviceReservationApp.serviceReservationReservation.status">Status</span></dt>
+          <dd>
+            <span [scTranslate]="'serviceReservationApp.StatusReservation.' + (reservationRef.status ?? 'null')">{{
+              { null: '', VALIDE: 'VALIDE', EN_COURS: 'EN_COURS', ANNULE: 'ANNULE' }[reservationRef.status ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span scTranslate="serviceReservationApp.serviceReservationReservation.dateDepat">Date Depat</span></dt>
+          <dd>
+            <span>{{ reservationRef.dateDepat | formatMediumDate }}</span>
+          </dd>
+          <dt><span scTranslate="serviceReservationApp.serviceReservationReservation.dateArrivee">Date Arrivee</span></dt>
+          <dd>
+            <span>{{ reservationRef.dateArrivee | formatMediumDate }}</span>
+          </dd>
+          <dt><span scTranslate="serviceReservationApp.serviceReservationReservation.heureDepart">Heure Depart</span></dt>
+          <dd>
+            <span>{{ reservationRef.heureDepart }}</span>
+          </dd>
+          <dt><span scTranslate="serviceReservationApp.serviceReservationReservation.heureArrivee">Heure Arrivee</span></dt>
+          <dd>
+            <span>{{ reservationRef.heureArrivee }}</span>
+          </dd>
+          <dt><span scTranslate="serviceReservationApp.serviceReservationReservation.produitId">Produit Id</span></dt>
+          <dd>
+            <span>{{ reservationRef.produitId }}</span>
+          </dd>
+          <dt><span scTranslate="serviceReservationApp.serviceReservationReservation.vehiculeId">Vehicule Id</span></dt>
+          <dd>
+            <span>{{ reservationRef.vehiculeId }}</span>
+          </dd>
+          <dt><span scTranslate="serviceReservationApp.serviceReservationReservation.zone">Zone</span></dt>
+          <dd>
+            @if (reservation()!.zone) {
+              <div>
+                <a [routerLink]="['/servicereservation/zone', reservation()!.zone?.id, 'view']">{{ reservationRef.zone?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span scTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/servicereservation/reservation', reservationRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span scTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

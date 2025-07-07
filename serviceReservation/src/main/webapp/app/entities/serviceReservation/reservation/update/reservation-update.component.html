@@ -1,0 +1,172 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="sc-reservation-heading"
+        data-cy="ReservationCreateUpdateHeading"
+        scTranslate="serviceReservationApp.serviceReservationReservation.home.createOrEditLabel"
+      >
+        Create or edit a Reservation
+      </h2>
+
+      <div>
+        <sc-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" scTranslate="serviceReservationApp.serviceReservationReservation.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let prixRef = editForm.get('prix')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_prix" scTranslate="serviceReservationApp.serviceReservationReservation.prix">Prix</label>
+          <input type="number" class="form-control" name="prix" id="field_prix" data-cy="prix" formControlName="prix" />
+          @if (prixRef.invalid && (prixRef.dirty || prixRef.touched)) {
+            <div>
+              @if (editForm.get('prix')?.errors?.required) {
+                <small class="form-text text-danger" scTranslate="entity.validation.required">This field is required.</small>
+              }
+              @if (editForm.get('prix')?.errors?.min) {
+                <small class="form-text text-danger" scTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                  >This field should be at least 0.</small
+                >
+              }
+              <small class="form-text text-danger" [hidden]="!editForm.get('prix')?.errors?.number" scTranslate="entity.validation.number"
+                >This field should be a number.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_status" scTranslate="serviceReservationApp.serviceReservationReservation.status"
+            >Status</label
+          >
+          <select class="form-control" name="status" formControlName="status" id="field_status" data-cy="status">
+            <option [ngValue]="null">{{ 'serviceReservationApp.StatusReservation.null' | translate }}</option>
+            @for (statusReservation of statusReservationValues; track $index) {
+              <option [value]="statusReservation">{{ 'serviceReservationApp.StatusReservation.' + statusReservation | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dateDepat" scTranslate="serviceReservationApp.serviceReservationReservation.dateDepat"
+            >Date Depat</label
+          >
+          <div class="input-group">
+            <input
+              id="field_dateDepat"
+              data-cy="dateDepat"
+              type="text"
+              class="form-control"
+              name="dateDepat"
+              ngbDatepicker
+              #dateDepatDp="ngbDatepicker"
+              formControlName="dateDepat"
+            />
+            <button type="button" class="btn btn-secondary" (click)="dateDepatDp.toggle()"><fa-icon icon="calendar-alt"></fa-icon></button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dateArrivee" scTranslate="serviceReservationApp.serviceReservationReservation.dateArrivee"
+            >Date Arrivee</label
+          >
+          <div class="input-group">
+            <input
+              id="field_dateArrivee"
+              data-cy="dateArrivee"
+              type="text"
+              class="form-control"
+              name="dateArrivee"
+              ngbDatepicker
+              #dateArriveeDp="ngbDatepicker"
+              formControlName="dateArrivee"
+            />
+            <button type="button" class="btn btn-secondary" (click)="dateArriveeDp.toggle()">
+              <fa-icon icon="calendar-alt"></fa-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_heureDepart" scTranslate="serviceReservationApp.serviceReservationReservation.heureDepart"
+            >Heure Depart</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="heureDepart"
+            id="field_heureDepart"
+            data-cy="heureDepart"
+            formControlName="heureDepart"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_heureArrivee" scTranslate="serviceReservationApp.serviceReservationReservation.heureArrivee"
+            >Heure Arrivee</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="heureArrivee"
+            id="field_heureArrivee"
+            data-cy="heureArrivee"
+            formControlName="heureArrivee"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_produitId" scTranslate="serviceReservationApp.serviceReservationReservation.produitId"
+            >Produit Id</label
+          >
+          <input type="number" class="form-control" name="produitId" id="field_produitId" data-cy="produitId" formControlName="produitId" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_vehiculeId" scTranslate="serviceReservationApp.serviceReservationReservation.vehiculeId"
+            >Vehicule Id</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="vehiculeId"
+            id="field_vehiculeId"
+            data-cy="vehiculeId"
+            formControlName="vehiculeId"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_zone" scTranslate="serviceReservationApp.serviceReservationReservation.zone">Zone</label>
+          <select class="form-control" id="field_zone" data-cy="zone" name="zone" formControlName="zone" [compareWith]="compareZone">
+            <option [ngValue]="null"></option>
+            @for (zoneOption of zonesSharedCollection; track $index) {
+              <option [ngValue]="zoneOption">{{ zoneOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span scTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span scTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

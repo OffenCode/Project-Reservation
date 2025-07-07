@@ -1,0 +1,12 @@
+package sn.clombe.reservation.repository;
+
+import org.springframework.data.jpa.repository.*;
+import org.springframework.stereotype.Repository;
+import sn.clombe.reservation.domain.Zone;
+
+/**
+ * Spring Data JPA repository for the Zone entity.
+ */
+@SuppressWarnings("unused")
+@Repository
+public interface ZoneRepository extends JpaRepository<Zone, Long> {}

@@ -1,0 +1,60 @@
+{
+  "annotations": {
+    "changelogDate": "20250707091056"
+  },
+  "applications": ["serviceReservation"],
+  "clientRootFolder": "serviceReservation",
+  "databaseType": "sql",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "prix",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required", "min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "StatusReservation",
+      "fieldValues": "VALIDE,EN_COURS,ANNULE"
+    },
+    {
+      "fieldName": "dateDepat",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "dateArrivee",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "heureDepart",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "heureArrivee",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "produitId",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "vehiculeId",
+      "fieldType": "Long"
+    }
+  ],
+  "microserviceName": "serviceReservation",
+  "name": "Reservation",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "zone",
+      "otherEntityRelationshipName": "reservation",
+      "relationshipName": "zone",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

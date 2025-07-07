@@ -1,0 +1,30 @@
+{
+  "generator-jhipster": {
+    "applicationIndex": 2,
+    "applicationType": "microservice",
+    "authenticationType": "oauth2",
+    "baseName": "serviceReservation",
+    "buildTool": "maven",
+    "cacheProvider": "hazelcast",
+    "clientFramework": "angular",
+    "clientTheme": "united",
+    "devDatabaseType": "postgresql",
+    "devServerPort": 4202,
+    "entities": ["Reservation", "Zone", "Coordonnees"],
+    "gatewayServerPort": "8081",
+    "jhiPrefix": "sc",
+    "jhipsterVersion": "8.11.0",
+    "jwtSecretKey": "NzI1YzI3MTUyMGZmMjFhZjJiZDFmNjVmMDUxZTAxZmQ2MDVkM2Y0MTcxYmMwNjUzYjUwMjk4ZDI0NjRiMTIxY2U5Nzk5ODdkZWZkMjg5MmQ0NWM3YTc2ZTU2MzlhNjA4YzQwNDQ3Y2IyMDM4ZDYwZjI3ZDQxYzI3NDBmYWFhOGQ=",
+    "languages": ["en"],
+    "lastLiquibaseTimestamp": 1751879576000,
+    "messageBroker": "kafka",
+    "monorepository": true,
+    "nativeLanguage": "en",
+    "packageName": "sn.clombe.reservation",
+    "prodDatabaseType": "postgresql",
+    "serverPort": "8085",
+    "serviceDiscoveryType": "consul",
+    "skipCommitHook": true,
+    "skipUserManagement": true
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "annotations": {
+    "changelogDate": "20250707091156"
+  },
+  "applications": ["serviceReservation"],
+  "clientRootFolder": "serviceReservation",
+  "databaseType": "sql",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "nom",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "String"
+    }
+  ],
+  "microserviceName": "serviceReservation",
+  "name": "Zone",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "coordonnees",
+      "relationshipName": "coordonnees",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "reservation",
+      "otherEntityRelationshipName": "zone",
+      "relationshipName": "reservation",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

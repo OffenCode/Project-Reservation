@@ -1,0 +1,10 @@
+{
+  "serviceReservationApp": {
+    "StatusReservation": {
+      "null": "",
+      "VALIDE": "VALIDE",
+      "EN_COURS": "EN_COURS",
+      "ANNULE": "ANNULE"
+    }
+  }
+}
