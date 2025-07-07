@@ -1,0 +1,54 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (proprietaire(); as proprietaireRef) {
+      <div>
+        <h2 data-cy="proprietaireDetailsHeading"><span scTranslate="gatewayApp.proprietaire.detail.title">Proprietaire</span></h2>
+
+        <hr />
+
+        <sc-alert-error />
+
+        <sc-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span scTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ proprietaireRef.id }}</span>
+          </dd>
+          <dt><span scTranslate="gatewayApp.proprietaire.ninea">Ninea</span></dt>
+          <dd>
+            <span>{{ proprietaireRef.ninea }}</span>
+          </dd>
+          <dt><span scTranslate="gatewayApp.proprietaire.adresse">Adresse</span></dt>
+          <dd>
+            <span>{{ proprietaireRef.adresse }}</span>
+          </dd>
+          <dt><span scTranslate="gatewayApp.proprietaire.telephone">Telephone</span></dt>
+          <dd>
+            <span>{{ proprietaireRef.telephone }}</span>
+          </dd>
+          <dt><span scTranslate="gatewayApp.proprietaire.user">User</span></dt>
+          <dd>
+            <span>{{ proprietaireRef.user?.login }}</span>
+          </dd>
+          <dt><span scTranslate="gatewayApp.proprietaire.admin">Admin</span></dt>
+          <dd>
+            @if (proprietaire()!.admin) {
+              <div>
+                <a [routerLink]="['/admin', proprietaire()!.admin?.id, 'view']">{{ proprietaireRef.admin?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span scTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/proprietaire', proprietaireRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span scTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

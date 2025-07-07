@@ -1,0 +1,3 @@
+org.springframework.test.context.ContextCustomizerFactory = \
+    sn.clombe.gateway.config.SqlTestContainersSpringContextCustomizerFactory,sn.\
+    clombe.gateway.config.KafkaTestContainersSpringContextCustomizerFactory

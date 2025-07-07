@@ -1,0 +1,49 @@
+{
+  "generator-jhipster": {
+    "applicationIndex": 0,
+    "applicationType": "gateway",
+    "applications": {
+      "serviceReservation": {
+        "applicationIndex": 2,
+        "clientFramework": "angular",
+        "serverPort": "8085"
+      },
+      "serviceVehicule": {
+        "applicationIndex": 1,
+        "clientFramework": "angular",
+        "serverPort": "8083"
+      }
+    },
+    "authenticationType": "oauth2",
+    "baseName": "gateway",
+    "buildTool": "maven",
+    "cacheProvider": "hazelcast",
+    "clientFramework": "angular",
+    "clientTheme": "united",
+    "devDatabaseType": "postgresql",
+    "devServerPort": 4200,
+    "entities": ["Client", "Admin", "Proprietaire", "Chauffeur", "Coordonnees"],
+    "jhiPrefix": "sc",
+    "jhipsterVersion": "8.11.0",
+    "languages": ["en"],
+    "lastLiquibaseTimestamp": 1751879696000,
+    "messageBroker": "kafka",
+    "microfrontends": [
+      {
+        "baseName": "serviceVehicule"
+      },
+      {
+        "baseName": "serviceReservation"
+      }
+    ],
+    "monorepository": true,
+    "nativeLanguage": "en",
+    "packageName": "sn.clombe.gateway",
+    "prodDatabaseType": "postgresql",
+    "reactive": true,
+    "serverPort": "8081",
+    "serviceDiscoveryType": "consul",
+    "skipCommitHook": true,
+    "skipUserManagement": true
+  }
+}

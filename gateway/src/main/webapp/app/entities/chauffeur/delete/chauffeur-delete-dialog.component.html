@@ -1,0 +1,24 @@
+@if (chauffeur) {
+  <form name="deleteForm" (ngSubmit)="confirmDelete(chauffeur.id!)">
+    <div class="modal-header">
+      <h4 class="modal-title" data-cy="chauffeurDeleteDialogHeading" scTranslate="entity.delete.title">Confirm delete operation</h4>
+    </div>
+
+    <div class="modal-body">
+      <sc-alert-error />
+      <p id="sc-delete-chauffeur-heading" scTranslate="gatewayApp.chauffeur.delete.question" [translateValues]="{ id: chauffeur.id }">
+        Are you sure you want to delete Chauffeur {{ chauffeur.id }}?
+      </p>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" data-dismiss="modal" (click)="cancel()">
+        <fa-icon icon="ban"></fa-icon>&nbsp;<span scTranslate="entity.action.cancel">Cancel</span>
+      </button>
+
+      <button id="sc-confirm-delete-chauffeur" data-cy="entityConfirmDeleteButton" type="submit" class="btn btn-danger">
+        <fa-icon icon="times"></fa-icon>&nbsp;<span scTranslate="entity.action.delete">Delete</span>
+      </button>
+    </div>
+  </form>
+}

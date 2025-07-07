@@ -1,0 +1,66 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (client(); as clientRef) {
+      <div>
+        <h2 data-cy="clientDetailsHeading"><span scTranslate="gatewayApp.client.detail.title">Client</span></h2>
+
+        <hr />
+
+        <sc-alert-error />
+
+        <sc-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span scTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ clientRef.id }}</span>
+          </dd>
+          <dt><span scTranslate="gatewayApp.client.ninea">Ninea</span></dt>
+          <dd>
+            <span>{{ clientRef.ninea }}</span>
+          </dd>
+          <dt><span scTranslate="gatewayApp.client.registreCommerce">Registre Commerce</span></dt>
+          <dd>
+            <span>{{ clientRef.registreCommerce }}</span>
+          </dd>
+          <dt><span scTranslate="gatewayApp.client.adresse">Adresse</span></dt>
+          <dd>
+            <span>{{ clientRef.adresse }}</span>
+          </dd>
+          <dt><span scTranslate="gatewayApp.client.telephone">Telephone</span></dt>
+          <dd>
+            <span>{{ clientRef.telephone }}</span>
+          </dd>
+          <dt><span scTranslate="gatewayApp.client.user">User</span></dt>
+          <dd>
+            <span>{{ clientRef.user?.login }}</span>
+          </dd>
+          <dt><span scTranslate="gatewayApp.client.coordonneeActuelle">Coordonnee Actuelle</span></dt>
+          <dd>
+            @if (client()!.coordonneeActuelle) {
+              <div>
+                <a [routerLink]="['/coordonnees', client()!.coordonneeActuelle?.id, 'view']">{{ clientRef.coordonneeActuelle?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span scTranslate="gatewayApp.client.admin">Admin</span></dt>
+          <dd>
+            @if (client()!.admin) {
+              <div>
+                <a [routerLink]="['/admin', client()!.admin?.id, 'view']">{{ clientRef.admin?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span scTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/client', clientRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span scTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

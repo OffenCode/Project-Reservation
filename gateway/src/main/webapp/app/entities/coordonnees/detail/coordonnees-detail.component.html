@@ -1,0 +1,42 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (coordonnees(); as coordonneesRef) {
+      <div>
+        <h2 data-cy="coordonneesDetailsHeading"><span scTranslate="gatewayApp.coordonnees.detail.title">Coordonnees</span></h2>
+
+        <hr />
+
+        <sc-alert-error />
+
+        <sc-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span scTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ coordonneesRef.id }}</span>
+          </dd>
+          <dt><span scTranslate="gatewayApp.coordonnees.latitude">Latitude</span></dt>
+          <dd>
+            <span>{{ coordonneesRef.latitude }}</span>
+          </dd>
+          <dt><span scTranslate="gatewayApp.coordonnees.longitude">Longitude</span></dt>
+          <dd>
+            <span>{{ coordonneesRef.longitude }}</span>
+          </dd>
+          <dt><span scTranslate="gatewayApp.coordonnees.timestamp">Timestamp</span></dt>
+          <dd>
+            <span>{{ coordonneesRef.timestamp | formatMediumDatetime }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span scTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/coordonnees', coordonneesRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span scTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

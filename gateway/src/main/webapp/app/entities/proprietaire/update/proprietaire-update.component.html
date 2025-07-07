@@ -1,0 +1,92 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="sc-proprietaire-heading"
+        data-cy="ProprietaireCreateUpdateHeading"
+        scTranslate="gatewayApp.proprietaire.home.createOrEditLabel"
+      >
+        Create or edit a Proprietaire
+      </h2>
+
+      <div>
+        <sc-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" scTranslate="gatewayApp.proprietaire.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let nineaRef = editForm.get('ninea')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_ninea" scTranslate="gatewayApp.proprietaire.ninea">Ninea</label>
+          <input type="text" class="form-control" name="ninea" id="field_ninea" data-cy="ninea" formControlName="ninea" />
+          @if (nineaRef.invalid && (nineaRef.dirty || nineaRef.touched)) {
+            <div>
+              @if (editForm.get('ninea')?.errors?.required) {
+                <small class="form-text text-danger" scTranslate="entity.validation.required">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_adresse" scTranslate="gatewayApp.proprietaire.adresse">Adresse</label>
+          <input type="text" class="form-control" name="adresse" id="field_adresse" data-cy="adresse" formControlName="adresse" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_telephone" scTranslate="gatewayApp.proprietaire.telephone">Telephone</label>
+          <input type="text" class="form-control" name="telephone" id="field_telephone" data-cy="telephone" formControlName="telephone" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_user" scTranslate="gatewayApp.proprietaire.user">User</label>
+          <select class="form-control" id="field_user" data-cy="user" name="user" formControlName="user" [compareWith]="compareUser">
+            @if (!editForm.get('user')!.value) {
+              <option [ngValue]="null" selected></option>
+            }
+            @for (userOption of usersSharedCollection; track $index) {
+              <option [ngValue]="userOption">{{ userOption.login }}</option>
+            }
+          </select>
+        </div>
+        @if (editForm.get(['user'])!.invalid && (editForm.get(['user'])!.dirty || editForm.get(['user'])!.touched)) {
+          <div>
+            @if (editForm.get(['user'])?.errors?.required) {
+              <small class="form-text text-danger" scTranslate="entity.validation.required">This field is required.</small>
+            }
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_admin" scTranslate="gatewayApp.proprietaire.admin">Admin</label>
+          <select class="form-control" id="field_admin" data-cy="admin" name="admin" formControlName="admin" [compareWith]="compareAdmin">
+            <option [ngValue]="null"></option>
+            @for (adminOption of adminsSharedCollection; track $index) {
+              <option [ngValue]="adminOption">{{ adminOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span scTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span scTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,58 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (chauffeur(); as chauffeurRef) {
+      <div>
+        <h2 data-cy="chauffeurDetailsHeading"><span scTranslate="gatewayApp.chauffeur.detail.title">Chauffeur</span></h2>
+
+        <hr />
+
+        <sc-alert-error />
+
+        <sc-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span scTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ chauffeurRef.id }}</span>
+          </dd>
+          <dt><span scTranslate="gatewayApp.chauffeur.numeroPermis">Numero Permis</span></dt>
+          <dd>
+            <span>{{ chauffeurRef.numeroPermis }}</span>
+          </dd>
+          <dt><span scTranslate="gatewayApp.chauffeur.adresse">Adresse</span></dt>
+          <dd>
+            <span>{{ chauffeurRef.adresse }}</span>
+          </dd>
+          <dt><span scTranslate="gatewayApp.chauffeur.telephone">Telephone</span></dt>
+          <dd>
+            <span>{{ chauffeurRef.telephone }}</span>
+          </dd>
+          <dt><span scTranslate="gatewayApp.chauffeur.dateNaissance">Date Naissance</span></dt>
+          <dd>
+            <span>{{ chauffeurRef.dateNaissance | formatMediumDate }}</span>
+          </dd>
+          <dt><span scTranslate="gatewayApp.chauffeur.user">User</span></dt>
+          <dd>
+            <span>{{ chauffeurRef.user?.login }}</span>
+          </dd>
+          <dt><span scTranslate="gatewayApp.chauffeur.proprietaire">Proprietaire</span></dt>
+          <dd>
+            @if (chauffeur()!.proprietaire) {
+              <div>
+                <a [routerLink]="['/proprietaire', chauffeur()!.proprietaire?.id, 'view']">{{ chauffeurRef.proprietaire?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span scTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/chauffeur', chauffeurRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span scTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

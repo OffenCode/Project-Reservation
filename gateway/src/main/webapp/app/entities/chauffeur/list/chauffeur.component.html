@@ -1,0 +1,149 @@
+<div>
+  <h2 id="page-heading" data-cy="ChauffeurHeading">
+    <span scTranslate="gatewayApp.chauffeur.home.title">Chauffeurs</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span scTranslate="gatewayApp.chauffeur.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-chauffeur"
+        [routerLink]="['/chauffeur/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span scTranslate="gatewayApp.chauffeur.home.createLabel">Create a new Chauffeur</span>
+      </button>
+    </div>
+  </h2>
+
+  <sc-alert-error />
+
+  <sc-alert />
+
+  @if (chauffeurs().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span scTranslate="gatewayApp.chauffeur.home.notFound">No Chauffeurs found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr scSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" scSortBy="id">
+              <div class="d-flex">
+                <span scTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" scSortBy="numeroPermis">
+              <div class="d-flex">
+                <span scTranslate="gatewayApp.chauffeur.numeroPermis">Numero Permis</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" scSortBy="adresse">
+              <div class="d-flex">
+                <span scTranslate="gatewayApp.chauffeur.adresse">Adresse</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" scSortBy="telephone">
+              <div class="d-flex">
+                <span scTranslate="gatewayApp.chauffeur.telephone">Telephone</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" scSortBy="dateNaissance">
+              <div class="d-flex">
+                <span scTranslate="gatewayApp.chauffeur.dateNaissance">Date Naissance</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" scSortBy="user.login">
+              <div class="d-flex">
+                <span scTranslate="gatewayApp.chauffeur.user">User</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" scSortBy="proprietaire.id">
+              <div class="d-flex">
+                <span scTranslate="gatewayApp.chauffeur.proprietaire">Proprietaire</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (chauffeur of chauffeurs(); track trackId(chauffeur)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/chauffeur', chauffeur.id, 'view']">{{ chauffeur.id }}</a>
+              </td>
+              <td>{{ chauffeur.numeroPermis }}</td>
+              <td>{{ chauffeur.adresse }}</td>
+              <td>{{ chauffeur.telephone }}</td>
+              <td>{{ chauffeur.dateNaissance | formatMediumDate }}</td>
+              <td>
+                {{ chauffeur.user?.login }}
+              </td>
+              <td>
+                @if (chauffeur.proprietaire) {
+                  <div>
+                    <a [routerLink]="['/proprietaire', chauffeur.proprietaire.id, 'view']">{{ chauffeur.proprietaire.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/chauffeur', chauffeur.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" scTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/chauffeur', chauffeur.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" scTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(chauffeur)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" scTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (chauffeurs().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <sc-item-count [params]="{ page, totalItems, itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        ></ngb-pagination>
+      </div>
+    </div>
+  }
+</div>
